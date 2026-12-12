@@ -120,6 +120,12 @@ void Initialize(HMODULE hSelf)
 
 	const path pluginsPath = path{ pluginpath }.parent_path() / L"plugins";
 
+	// 加载 EU4Perf（如果存在）
+	const path eu4perfPath = path{ pluginpath }.parent_path() / L"eu4perf.dll";
+	if (exists(eu4perfPath)) {
+		LoadLibraryW(eu4perfPath.c_str());
+	}
+
 	#ifndef _DEBUG
 	if (!InitAutoUpdate(pluginsPath)) {
 		//　アラートを出すのみで終了はしないことにした
